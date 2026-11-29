@@ -10,8 +10,8 @@ services:
   - type: pserv
     name: precision-postgres
     runtime: docker
-    dockerfilePath: ./docker/postgres/Dockerfile
-    dockerContext: ./docker/postgres
+    dockerfilePath: ./database-init/postgres/Dockerfile
+    dockerContext: ./database-init/postgres
     plan: starter
     region: oregon
     disk:

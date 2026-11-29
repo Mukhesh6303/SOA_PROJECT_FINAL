@@ -1,35 +1,26 @@
 # ==============================================================================
-# Precision Auto - Root Dockerfile for Frontend & Reverse Proxy
+# Precision Auto - Eureka Server Build (Root Dockerfile)
 # ==============================================================================
 
-# Stage 1: Build React application
-FROM node:22-alpine AS build
+# Stage 1: Build
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
 WORKDIR /app
 
-COPY frontend/package*.json ./
-RUN npm install
+COPY Backend/Backend/Eureka-Server/pom.xml .
+COPY Backend/Backend/Eureka-Server/src ./src
 
-COPY frontend/ .
+RUN mvn clean package -DskipTests && \
+    cp target/*.jar app.jar
 
-ARG VITE_API_BASE_URL=""
-ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+# Stage 2: Runtime
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
 
-RUN npm run build
+RUN addgroup -S precision && adduser -S precision -G precision
+USER precision:precision
 
-# Stage 2: Serve using Nginx
-FROM nginx:alpine
-WORKDIR /usr/share/nginx/html
+COPY --from=builder /app/app.jar app.jar
 
-RUN rm -rf ./*
-COPY --from=build /app/dist .
-COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
-COPY frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
+EXPOSE 8761
 
-ENV API_GATEWAY_HOST=api-gateway
-
-EXPOSE 80
-
-HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -q --spider http://localhost:80/ || exit 1
-
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

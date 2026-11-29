@@ -12,7 +12,7 @@ services:
       POSTGRES_DB: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/postgres/01-init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
+      - ./database-init/postgres/01-init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
     networks:
       - precision-net
     healthcheck:
