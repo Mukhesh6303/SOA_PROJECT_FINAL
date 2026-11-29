@@ -31,7 +31,7 @@ git push -u origin main
 
 1. Log in to the **[Render Dashboard](https://dashboard.render.com)**.
 2. In the top-right corner, click **New +** and select **Blueprint**.
-3. Connect your GitHub account (if not already connected) and select your **`SOA_PROJECT-`** repository.
+3. Connect your GitHub account (if not already connected) and select your **`SOA_PROJECT_FINAL`** repository.
 4. Render will automatically detect the **`render.yaml`** file in the root directory.
 5. Review the resources configured by the Blueprint:
    - **`precision-postgres`** (Private Service with 10 GB persistent disk for the 4 databases: `precisionauto_auth`, `precisionauto_booking`, `precisionauto_records`, `precisionauto_billing`)
